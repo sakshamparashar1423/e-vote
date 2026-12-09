@@ -72,7 +72,7 @@ class Database {
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (userId) REFERENCES users (id)
             )
-        `;
+        `;  
 
         this.db.run(createUsersTable, (err) => {
             if (err) {
@@ -89,7 +89,6 @@ class Database {
                 console.log('Fingerprints table created or already exists.');
             }
         });
-
         this.db.run(createVotingStatusTable, (err) => {
             if (err) {
                 console.error('Error creating voting_status table:', err.message);
